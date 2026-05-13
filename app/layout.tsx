@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Landing Store',
-  description: 'One-product landing page store',
+  title: 'Landing Store | One Product Page',
+  description: 'Landing page optimizată pentru conversie, comandă rapidă și dashboard de comenzi.',
 }
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="ro">
       <body>{children}</body>
     </html>
   )

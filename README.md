@@ -1,48 +1,53 @@
 # Landing Store
 
-A one-product landing page store with order dashboard, built with Next.js 14, Tailwind CSS, and Supabase.
+Template master pentru pagini one-product cu:
+- landing page orientat pe conversie
+- formular comandă cu plată la livrare
+- dashboard comenzi la `/dashboard`
+- stocare comenzi în Supabase
+- deploy pe Vercel
 
-## Setup
+## Ce este făcut
 
-### 1. Supabase Table
+- `app/page.tsx` — template master de landing page
+- `app/api/orders/route.ts` — salvare comandă
+- `app/dashboard/page.tsx` — dashboard comenzi
+- `app/api/dashboard/orders/*` — listare și update status comenzi
+- `supabase/migrations/001_create_orders.sql` — SQL pentru tabelul orders
 
-Run the SQL in `supabase/migrations/001_create_orders.sql` in your [Supabase SQL Editor](https://supabase.com/dashboard/project/rbqlwursrvrfpnstpzvk/sql).
+## Workflow pentru produse noi
 
-### 2. Environment Variables
+Când îmi dai:
+- pozele produsului
+- numele produsului
+- prețul
+- descrierea / beneficiile
+- eventual oferte (1+1, reducere, bonus)
 
-Copy `.env.example` to `.env.local` and fill in your values.
+Eu pot să:
+1. rescriu `PRODUCT` din `app/page.tsx`
+2. adaptez titlul, subtitlurile și beneficiile
+3. generez mockup-uri de comentarii social-style pentru acel produs
+4. schimb vizualul, CTA-urile și FAQ-ul
+5. deployez o pagină nouă, separată, fără legături cu altele
 
-### 3. Install & Run
+## Mockup-uri comentarii social-style
+
+Important: mockup-urile sunt elemente vizuale generate pentru pagină.
+Nu sunt recenzii reale și nu trebuie prezentate ca atare.
+
+## Dashboard
+
+Acces: `/dashboard`
+Parola implicită: valoarea din `DASHBOARD_PASSWORD`
+
+## Env
+
+Vezi `.env.example`
+
+## Dev
 
 ```bash
 npm install
 npm run dev
 ```
-
-## Pages
-
-- `/` — Product landing page with order form
-- `/dashboard` — Password-protected orders dashboard (default password: `admin123`)
-
-## API Routes
-
-- `POST /api/orders` — Submit a new order
-- `GET /api/dashboard/orders` — List orders (requires `x-dashboard-password` header)
-- `PATCH /api/dashboard/orders/:id` — Update order status
-
-## Customizing the Product
-
-Edit the `PRODUCT` constant in `app/page.tsx`:
-
-```ts
-const PRODUCT = {
-  name: 'Your Product Name',
-  slug: 'your-product-slug',
-  description: 'Your product description',
-  price: 99.99,
-}
-```
-
-## Deploy
-
-Deployed on Vercel. Set environment variables in the Vercel project settings.
